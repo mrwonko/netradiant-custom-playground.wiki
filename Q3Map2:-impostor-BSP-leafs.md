@@ -27,3 +27,5 @@ For LODs, a hierarchy of impostors needs to be defined. Maybe they could be targ
 In addition to portals through which the impostor is visible, would it be beneficial to also be able to define volumes from inside which it is visible? If we want to draw impostors while you are inside of them, this might be necessary?
 
 Limitation: impostors can presumably contain/display no entities, at least none that are PVS-culled.
+
+What does it look like when you watch another player enter an impostor?
