@@ -2,7 +2,7 @@ A new way to control what surfaces are visible from where.
 
 This came up on [Discord](https://discord.com/channels/200934142278369281/1103343199113711766/1171851782796881940), this is the result.
 
-Proposal: a new entity, codename `_impostor`, generates a leaf not reachable through the BSP (by re-using a bisect plane we can guarantee unreachability). The mapper has control over where this leaf is visible from, i.e. which other leafs include id in their PVS.
+Proposal: a new entity, codename `_impostor`, generates a leaf not reachable through the BSP (by re-using a bisect plane we can guarantee unreachability (does the renderer allow that?)). The mapper has control over where this leaf is visible from, i.e. which other leafs include id in their PVS.
 
 Use cases:
 
@@ -19,6 +19,8 @@ Do artists need per-impostor lighting options? We only have one shared lightgrid
 In any case the light stage needs to be adjusted, because we don't want impostors to cast shadows on geometry they replace.
 
 Which raises the question of how to determine what geometry is being replaced. Is it enough to be able to add new surfaces to a PVS, or do we want to simultaneously remove existing ones, if present? Probably the latter. So there should be a new shader for a brush hull that envelops the area to be replaced, which may or may not create additional portals for clean cuts.
+
+To support custom _cs and _rs settings within an impostor, we need to be able to split an impostor into two entities that get merged. Maybe using the `team` property?
 
 For LODs, a hierarchy of impostors needs to be defined. Maybe they could be targeted to one another in a chain, to signal "if A is visible, remove B from the PVS".
 
